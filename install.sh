@@ -1,0 +1,63 @@
+#!/usr/bin/env bash
+set -euo pipefail
+shopt -s nullglob
+
+usage() {
+  printf 'Usage: bash install.sh [codex|claude|both]\n'
+}
+
+case "${1:-both}" in
+  codex) destinations=("$HOME/.agents/skills") ;;
+  claude) destinations=("${CLAUDE_CONFIG_DIR:-$HOME/.claude}/skills") ;;
+  both) destinations=("$HOME/.agents/skills" "${CLAUDE_CONFIG_DIR:-$HOME/.claude}/skills") ;;
+  -h|--help) usage; exit 0 ;;
+  *) usage >&2; exit 2 ;;
+esac
+
+repo="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)"
+upstream="$repo/upstream"
+skills=()
+for source in \
+  "$repo/skills"/*/SKILL.md \
+  "$upstream/mattpocock-skills/skills"/*/*/SKILL.md \
+  "$upstream/Leonxlnx-taste-skill/skills"/*/SKILL.md \
+  "$upstream/heydamir-unslop/skills"/*/SKILL.md \
+  "$upstream/DietrichGebert-ponytail/skills"/*/SKILL.md \
+  "$upstream/morluto-rea/.agents/skills/reverse-engineer-anything/SKILL.md"; do
+  skills+=("${source%/SKILL.md}")
+done
+
+for source in mattpocock-skills Leonxlnx-taste-skill heydamir-unslop DietrichGebert-ponytail morluto-rea; do
+  found=false
+  for skill in "${skills[@]}"; do
+    if [[ "$skill" == "$upstream/$source/"* && -f "$skill/SKILL.md" ]]; then
+      found=true
+      break
+    fi
+  done
+  if ! "$found"; then
+    printf 'No skills found for %s. Run git submodule update --init --checkout.\n' "$source" >&2
+    exit 1
+  fi
+done
+
+result=0
+for destination in "${destinations[@]}"; do
+  mkdir -p -- "$destination"
+  count=0
+  for skill in "${skills[@]}"; do
+    target="$destination/${skill##*/}"
+    if [[ -L "$target" && "$(readlink "$target")" == "$skill" ]]; then
+      :
+    elif [[ -e "$target" || -L "$target" ]]; then
+      printf 'Existing entry kept: %s\n' "$target" >&2
+      result=1
+      continue
+    else
+      ln -s -- "$skill" "$target"
+    fi
+    count=$((count + 1))
+  done
+  printf '%s skill links ready in %s\n' "$count" "$destination"
+done
+exit "$result"

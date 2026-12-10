@@ -1,0 +1,18 @@
+[submodule "upstream/mattpocock-skills"]
+	path = upstream/mattpocock-skills
+	url = https://github.com/mattpocock/skills.git
+[submodule "upstream/Leonxlnx-taste-skill"]
+	path = upstream/Leonxlnx-taste-skill
+	url = https://github.com/Leonxlnx/taste-skill.git
+[submodule "upstream/heydamir-unslop"]
+	path = upstream/heydamir-unslop
+	url = https://github.com/heydamir/unslop.git
+[submodule "upstream/cloudflare-security-audit-skill"]
+	path = upstream/cloudflare-security-audit-skill
+	url = https://github.com/cloudflare/security-audit-skill.git
+[submodule "upstream/DietrichGebert-ponytail"]
+	path = upstream/DietrichGebert-ponytail
+	url = https://github.com/DietrichGebert/ponytail.git
+[submodule "upstream/morluto-rea"]
+	path = upstream/morluto-rea
+	url = https://github.com/morluto/rea.git
