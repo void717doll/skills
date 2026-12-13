@@ -17,10 +17,12 @@ Run `bash install.sh both` to install for both agents. The installer links skill
 Invoke [jj](skills/jj/SKILL.md) with `$jj` in Codex or `/jj` in Claude Code. To load it for every Codex task, add `Read and apply ~/.agents/skills/jj/SKILL.md at the start of every task.` to your global `~/.codex/AGENTS.md`.
 
 - **Graphify** studies the project before edits. It queries an existing graph, updates a stale one, or builds one when missing. [Graphify](https://github.com/Graphify-Labs/graphify)
-- **Caveman** keeps replies brief. [Caveman](https://github.com/JuliusBrussee/caveman)
+- **Caveman** keeps updates, explanations, and final replies brief. [Caveman](https://github.com/JuliusBrussee/caveman)
 - **REA** inspects websites, executables, and shipped apps. Graphify maps relationships in the evidence REA collects. [REA](https://github.com/morluto/rea)
-- **Unslop** keeps READMEs, docs, and UI copy specific to the project. [Unslop](https://github.com/heydamir/unslop)
-- **i-have-adhd** puts the answer first and numbers steps when you need to act. [i-have-adhd](https://github.com/ayghri/i-have-adhd)
+- **Ponytail** keeps code changes as small as the task allows. [Ponytail](https://github.com/DietrichGebert/ponytail)
+- **Unslop** polishes websites and keeps READMEs, docs, and UI copy specific to the project. [Unslop](https://github.com/heydamir/unslop)
+- **i-have-adhd** puts the answer first and any instructions or next steps at the bottom. [i-have-adhd](https://github.com/ayghri/i-have-adhd)
+- **Taste** turns art and design references into concrete choices for new visuals or drawing directions. [Taste](https://github.com/Leonxlnx/taste-skill)
 
 The installer links the skill files. For Graphify's runtime, install `graphifyy` with `uv tool install graphifyy`. Follow the [REA setup guide](https://github.com/morluto/rea) to connect its analysis tools.
 
