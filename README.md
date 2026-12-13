@@ -12,14 +12,15 @@ bash install.sh claude  # Claude Code
 
 Run `bash install.sh both` to install for both agents. The installer links skills from this checkout into your personal skills directories. Keep the checkout at the same path. Existing skills are preserved.
 
-## What jj uses
+## Skills included with jj
 
 Invoke [jj](skills/jj/SKILL.md) with `$jj` in Codex or `/jj` in Claude Code. To load it for every Codex task, add `Read and apply ~/.agents/skills/jj/SKILL.md at the start of every task.` to your global `~/.codex/AGENTS.md`.
 
-- **Graphify** studies the project before edits. It queries an existing graph, updates a stale one, or builds one when missing.
-- **REA** inspects a website, executable, or shipped app you ask about. Graphify maps relationships in the evidence REA collects.
-- **Caveman** keeps replies brief. **Unslop** keeps READMEs, docs, and UI copy specific to the project.
-- **i-have-adhd** puts the answer first and numbers steps when you need to act.
+- **Graphify** studies the project before edits. It queries an existing graph, updates a stale one, or builds one when missing. [Graphify](https://github.com/Graphify-Labs/graphify)
+- **Caveman** keeps replies brief. [Caveman](https://github.com/JuliusBrussee/caveman)
+- **REA** inspects websites, executables, and shipped apps. Graphify maps relationships in the evidence REA collects. [REA](https://github.com/morluto/rea)
+- **Unslop** keeps READMEs, docs, and UI copy specific to the project. [Unslop](https://github.com/heydamir/unslop)
+- **i-have-adhd** puts the answer first and numbers steps when you need to act. [i-have-adhd](https://github.com/ayghri/i-have-adhd)
 
 The installer links the skill files. For Graphify's runtime, install `graphifyy` with `uv tool install graphifyy`. Follow the [REA setup guide](https://github.com/morluto/rea) to connect its analysis tools.
 
