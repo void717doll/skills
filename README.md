@@ -12,13 +12,21 @@ bash install.sh claude  # Claude Code
 
 Run `bash install.sh both` to install for both agents. The installer links skills from this checkout into your personal skills directories. Keep the checkout at the same path. Existing skills are preserved.
 
-The collection includes [jj](skills/jj/SKILL.md), a project workflow for matching local code style, setting up Git when needed, and keeping commits and replies brief. Invoke it with `$jj` in Codex or `/jj` in Claude Code.
+## What jj uses
 
-After pulling updates, run `git submodule update --init --checkout` to refresh the linked files. Rerun the installer to pick up newly added skills. REA's skill is included, and its analysis tools require separate setup. Cloudflare's full audit package remains in the upstream collection and is excluded from the installer because it includes automated exploit-chain analysis.
+Invoke [jj](skills/jj/SKILL.md) with `$jj` in Codex or `/jj` in Claude Code. To load it for every Codex task, add `Read and apply ~/.agents/skills/jj/SKILL.md at the start of every task.` to your global `~/.codex/AGENTS.md`.
+
+- **Graphify** studies the project before edits. It queries an existing graph, updates a stale one, or builds one when missing.
+- **REA** inspects a website, executable, or shipped app you ask about. Graphify maps relationships in the evidence REA collects.
+- **Caveman** keeps replies brief. **Unslop** keeps READMEs, docs, and UI copy specific to the project.
+
+The installer links the skill files. For Graphify's runtime, install `graphifyy` with `uv tool install graphifyy`. Follow the [REA setup guide](https://github.com/morluto/rea) to connect its analysis tools.
+
+After pulling updates, run `git submodule update --init --checkout` and rerun the installer to pick up new skills. Cloudflare’s audit package remains in the upstream collection and is excluded from the installer because it includes automated exploit-chain analysis.
 
 ## Upstream sources
 
-The [upstream directory](upstream) contains six Git submodules pinned to specific upstream commits.
+The [upstream directory](upstream) contains Git submodules pinned to specific upstream commits.
 
 | Source | Local path |
 | --- | --- |
@@ -28,6 +36,8 @@ The [upstream directory](upstream) contains six Git submodules pinned to specifi
 | [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill) | `upstream/cloudflare-security-audit-skill` |
 | [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) | `upstream/DietrichGebert-ponytail` |
 | [morluto/rea](https://github.com/morluto/rea) | `upstream/morluto-rea` |
+| [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) | `upstream/JuliusBrussee-caveman` |
+| [Graphify-Labs/graphify](https://github.com/Graphify-Labs/graphify) | `upstream/Graphify-Labs-graphify` |
 
 After cloning this repository or pulling updated pins, check out the pinned versions with:
 

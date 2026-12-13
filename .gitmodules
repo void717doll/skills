@@ -16,3 +16,9 @@
 [submodule "upstream/morluto-rea"]
 	path = upstream/morluto-rea
 	url = https://github.com/morluto/rea.git
+[submodule "upstream/JuliusBrussee-caveman"]
+	path = upstream/JuliusBrussee-caveman
+	url = https://github.com/JuliusBrussee/caveman.git
+[submodule "upstream/Graphify-Labs-graphify"]
+	path = upstream/Graphify-Labs-graphify
+	url = https://github.com/Graphify-Labs/graphify.git

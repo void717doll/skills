@@ -23,11 +23,15 @@ for source in \
   "$upstream/Leonxlnx-taste-skill/skills"/*/SKILL.md \
   "$upstream/heydamir-unslop/skills"/*/SKILL.md \
   "$upstream/DietrichGebert-ponytail/skills"/*/SKILL.md \
+  "$upstream/JuliusBrussee-caveman/skills/caveman/SKILL.md" \
+  "$upstream/JuliusBrussee-caveman/skills/ultracave/SKILL.md" \
+  "$upstream/JuliusBrussee-caveman/skills/megacave/SKILL.md" \
+  "$upstream/Graphify-Labs-graphify/skills/graphify/SKILL.md" \
   "$upstream/morluto-rea/.agents/skills/reverse-engineer-anything/SKILL.md"; do
   skills+=("${source%/SKILL.md}")
 done
 
-for source in mattpocock-skills Leonxlnx-taste-skill heydamir-unslop DietrichGebert-ponytail morluto-rea; do
+for source in mattpocock-skills Leonxlnx-taste-skill heydamir-unslop DietrichGebert-ponytail JuliusBrussee-caveman Graphify-Labs-graphify morluto-rea; do
   found=false
   for skill in "${skills[@]}"; do
     if [[ "$skill" == "$upstream/$source/"* && -f "$skill/SKILL.md" ]]; then
