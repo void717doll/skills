@@ -19,6 +19,7 @@ Invoke [jj](skills/jj/SKILL.md) with `$jj` in Codex or `/jj` in Claude Code. To 
 - **Graphify** studies the project before edits. It queries an existing graph, updates a stale one, or builds one when missing.
 - **REA** inspects a website, executable, or shipped app you ask about. Graphify maps relationships in the evidence REA collects.
 - **Caveman** keeps replies brief. **Unslop** keeps READMEs, docs, and UI copy specific to the project.
+- **i-have-adhd** puts the answer first and numbers steps when you need to act.
 
 The installer links the skill files. For Graphify's runtime, install `graphifyy` with `uv tool install graphifyy`. Follow the [REA setup guide](https://github.com/morluto/rea) to connect its analysis tools.
 
@@ -38,6 +39,7 @@ The [upstream directory](upstream) contains Git submodules pinned to specific up
 | [morluto/rea](https://github.com/morluto/rea) | `upstream/morluto-rea` |
 | [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) | `upstream/JuliusBrussee-caveman` |
 | [Graphify-Labs/graphify](https://github.com/Graphify-Labs/graphify) | `upstream/Graphify-Labs-graphify` |
+| [ayghri/i-have-adhd](https://github.com/ayghri/i-have-adhd) | `upstream/ayghri-i-have-adhd` |
 
 After cloning this repository or pulling updated pins, check out the pinned versions with:
 
