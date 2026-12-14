@@ -34,7 +34,7 @@ Invoke [jj](skills/jj/SKILL.md) with `$jj` in Codex or `/jj` in Claude Code. To 
 - **Cloudflare Security Audit** guides a read-only review of each website, web app, API, or deployment change before commit. jj fixes security regressions it introduces and reviews the revised diff. [Cloudflare Security Audit](https://github.com/cloudflare/security-audit-skill)
 - **Unslop** polishes websites and keeps READMEs, docs, and UI copy specific to the project. [Unslop](https://github.com/heydamir/unslop)
 - **i-have-adhd** puts the answer first and any instructions or next steps at the bottom. [i-have-adhd](https://github.com/ayghri/i-have-adhd)
-- **Art direction** analyzes reference images for drawing advice and guides ImageGen to keep artwork consistent across a series. [Art direction](skills/art-direction/SKILL.md)
+- **Art direction** finds sounds, music, artwork, and Blender assets that fit the project. It also analyzes references and guides ImageGen. [Art direction](skills/art-direction/SKILL.md)
 - **Taste** guides website layout, typography, and visual design. [Taste](https://github.com/Leonxlnx/taste-skill)
 
 For Graphify, run `uv tool install graphifyy`. To connect REA’s analysis tools, follow the [REA setup guide](https://github.com/morluto/rea).
