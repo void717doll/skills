@@ -49,6 +49,32 @@ done
 result=0
 for destination in "${destinations[@]}"; do
   mkdir -p -- "$destination"
+  if [[ "$OSTYPE" == msys* ]]; then
+    # Git Bash can report different file identities through a Windows junction.
+    SKILLS_DESTINATION=$(cygpath -aw "$destination")
+    SKILLS_SOURCES=$(cygpath -aw "${skills[@]}")
+    export SKILLS_DESTINATION SKILLS_SOURCES
+    powershell.exe -NoProfile -NonInteractive -Command '
+      $ErrorActionPreference = "Stop"
+      $count = 0
+      $result = 0
+      foreach ($source in $env:SKILLS_SOURCES.Split([char]10)) {
+        $target = Join-Path $env:SKILLS_DESTINATION (Split-Path $source -Leaf)
+        $entry = Get-Item -LiteralPath $target -Force -ErrorAction SilentlyContinue
+        if ($null -eq $entry) {
+          New-Item -ItemType Junction -Path $target -Target $source | Out-Null
+        } elseif ($entry.LinkType -notin "Junction", "SymbolicLink" -or $entry.Target -notcontains $source) {
+          [Console]::Error.WriteLine("Existing entry kept: $target")
+          $result = 1
+          continue
+        }
+        $count++
+      }
+      Write-Output "$count skill links ready in $env:SKILLS_DESTINATION"
+      exit $result
+    ' || result=1
+    continue
+  fi
   count=0
   for skill in "${skills[@]}"; do
     target="$destination/${skill##*/}"
@@ -58,11 +84,6 @@ for destination in "${destinations[@]}"; do
       printf 'Existing entry kept: %s\n' "$target" >&2
       result=1
       continue
-    elif [[ "$OSTYPE" == msys* ]]; then
-      link_path=$(cygpath -aw "$target")
-      skill_path=$(cygpath -aw "$skill")
-      export link_path skill_path
-      MSYS2_ARG_CONV_EXCL='*' cmd.exe /d /c 'mklink /J "%link_path%" "%skill_path%"' >/dev/null
     else
       ln -s -- "$skill" "$target"
     fi

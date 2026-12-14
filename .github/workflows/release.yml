@@ -23,8 +23,16 @@ jobs:
         run: |
           set "CLAUDE_CONFIG_DIR=%RUNNER_TEMP%\test profile"
           call install.bat claude || exit /b 1
-          call install.bat claude || exit /b 1
           if not exist "%CLAUDE_CONFIG_DIR%\skills\jj\SKILL.md" exit /b 1
+          call install.bat claude || exit /b 1
+          set "CLAUDE_CONFIG_DIR=%RUNNER_TEMP%\conflict profile"
+          mkdir "%CLAUDE_CONFIG_DIR%\skills\jj"
+          echo keep>"%CLAUDE_CONFIG_DIR%\skills\jj\marker"
+          call install.bat claude
+          if not errorlevel 1 exit /b 1
+          if not exist "%CLAUDE_CONFIG_DIR%\skills\jj\marker" exit /b 1
+          if not exist "%CLAUDE_CONFIG_DIR%\skills\art-direction\SKILL.md" exit /b 1
+          exit /b 0
 
   release:
     needs: windows
