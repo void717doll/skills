@@ -2,7 +2,18 @@
 
 ## Install for Codex or Claude Code
 
-From the root of your clone, run:
+GitHub Actions publishes both installers as `skills-<commit-hash>` for each commit pushed to `main`, including automated upstream updates. Download either file from [GitHub Releases](https://github.com/void717doll/skills/releases/latest). The installer uses Git to check out that exact revision and its submodules under `~/.local/share/void717doll/skills`.
+
+| Platform | Run from the download folder |
+| --- | --- |
+| macOS or Linux with Git and Bash | `bash install.sh both` |
+| Windows with Git for Windows | `.\install.bat both` |
+
+Replace `both` with `codex` or `claude` to install for one agent. Run a newer release’s installer to update the same checkout.
+
+### Install from a clone
+
+From the root of your clone, run
 
 ```sh
 git submodule update --init --checkout
@@ -10,7 +21,7 @@ bash install.sh codex   # Codex
 bash install.sh claude  # Claude Code
 ```
 
-Run `bash install.sh both` to install for both agents. The installer links skills from this checkout into your personal skills directories. Keep the checkout at the same path. Existing skills are preserved.
+On Windows, use `.\install.bat` with the same arguments. The installer links skills from this checkout into your personal skills directories. Keep the checkout at the same path. Existing skills are preserved.
 
 ## Skills included with jj
 

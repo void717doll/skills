@@ -52,12 +52,17 @@ for destination in "${destinations[@]}"; do
   count=0
   for skill in "${skills[@]}"; do
     target="$destination/${skill##*/}"
-    if [[ -L "$target" && "$(readlink "$target")" == "$skill" ]]; then
+    if [[ "$target/SKILL.md" -ef "$skill/SKILL.md" ]]; then
       :
     elif [[ -e "$target" || -L "$target" ]]; then
       printf 'Existing entry kept: %s\n' "$target" >&2
       result=1
       continue
+    elif [[ "$OSTYPE" == msys* ]]; then
+      link_path=$(cygpath -aw "$target")
+      skill_path=$(cygpath -aw "$skill")
+      export link_path skill_path
+      MSYS2_ARG_CONV_EXCL='*' cmd.exe /d /c 'mklink /J "%link_path%" "%skill_path%"' >/dev/null
     else
       ln -s -- "$skill" "$target"
     fi
