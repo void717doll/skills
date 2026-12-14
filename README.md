@@ -21,6 +21,7 @@ Invoke [jj](skills/jj/SKILL.md) with `$jj` in Codex or `/jj` in Claude Code. To 
 - **Caveman** keeps updates, explanations, and final replies brief. [Caveman](https://github.com/JuliusBrussee/caveman)
 - **REA** inspects websites, executables, and shipped apps. Graphify maps relationships in the evidence REA collects. [REA](https://github.com/morluto/rea)
 - **Ponytail** keeps code changes small. On new projects, it also cleans up unused starter code, dependencies, and abstractions before the final checks. [Ponytail](https://github.com/DietrichGebert/ponytail)
+- **Cloudflare Security Audit** guides a read-only review of each website, web app, API, or deployment change before commit. jj fixes security regressions it introduces and reviews the revised diff. [Cloudflare Security Audit](https://github.com/cloudflare/security-audit-skill)
 - **Unslop** polishes websites and keeps READMEs, docs, and UI copy specific to the project. [Unslop](https://github.com/heydamir/unslop)
 - **i-have-adhd** puts the answer first and any instructions or next steps at the bottom. [i-have-adhd](https://github.com/ayghri/i-have-adhd)
 - **Art direction** analyzes reference images for drawing advice and guides ImageGen to keep artwork consistent across a series. [Art direction](skills/art-direction/SKILL.md)
@@ -28,7 +29,7 @@ Invoke [jj](skills/jj/SKILL.md) with `$jj` in Codex or `/jj` in Claude Code. To 
 
 The installer links the skill files. For Graphify's runtime, install `graphifyy` with `uv tool install graphifyy`. Follow the [REA setup guide](https://github.com/morluto/rea) to connect its analysis tools.
 
-After pulling updates, run `git submodule update --init --checkout` and rerun the installer to pick up new skills. Cloudflare’s audit package remains in the upstream collection and is excluded from the installer because it includes automated exploit-chain analysis.
+After pulling updates, run `git submodule update --init --checkout` and rerun the installer to pick up new skills. jj reads Cloudflare’s diff review guide directly from the pinned submodule.
 
 ## Upstream sources
 
