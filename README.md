@@ -26,6 +26,8 @@ On Windows, use `.\install.bat both` for the second command. Keep the clone in p
 
 Invoke [jj](skills/jj/SKILL.md) with `$jj` in Codex or `/jj` in Claude Code. To load it for every Codex task, add `Read and apply ~/.agents/skills/jj/SKILL.md at the start of every task.` to your global `~/.codex/AGENTS.md`.
 
+jj uses `.githooks/pre-commit` to manage project versions. New projects without a version scheme start at `0.1.0` and get a patch bump with each subsequent nonempty commit.
+
 - **Matt Pocock’s skills** guide new projects and work with unfamiliar tools. jj picks the skill that fits, such as module design, prototyping, or API research. [mattpocock/skills](https://github.com/mattpocock/skills)
 - **Graphify** maps existing projects before edits and new projects once the first version works. [Graphify](https://github.com/Graphify-Labs/graphify)
 - **Caveman** keeps updates, explanations, and final replies brief. [Caveman](https://github.com/JuliusBrussee/caveman)
