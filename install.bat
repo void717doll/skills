@@ -1,5 +1,6 @@
 @echo off
 setlocal
+set "SKILLS_WINDOWS=1"
 for /f "delims=" %%G in ('git --exec-path 2^>nul') do set "gitBash=%%G/../../../bin/bash.exe"
 if not exist "%gitBash%" (
   echo Install Git for Windows and put git on PATH. 1>&2

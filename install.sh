@@ -49,7 +49,7 @@ done
 result=0
 for destination in "${destinations[@]}"; do
   mkdir -p -- "$destination"
-  if [[ "$OSTYPE" == msys* ]]; then
+  if [[ ${SKILLS_WINDOWS:-} == 1 || "$OSTYPE" == msys* || "$OSTYPE" == cygwin* ]]; then
     # Git Bash can report different file identities through a Windows junction.
     SKILLS_DESTINATION=$(cygpath -aw "$destination")
     SKILLS_SOURCES=$(cygpath -aw "${skills[@]}")
@@ -70,7 +70,7 @@ for destination in "${destinations[@]}"; do
         }
         $count++
       }
-      Write-Output "$count skill links ready in $env:SKILLS_DESTINATION"
+      Write-Output "$count Windows skill links ready in $env:SKILLS_DESTINATION"
       exit $result
     ' || result=1
     continue

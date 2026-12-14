@@ -24,6 +24,7 @@ jobs:
           set "CLAUDE_CONFIG_DIR=%RUNNER_TEMP%\test profile"
           call install.bat claude || exit /b 1
           if not exist "%CLAUDE_CONFIG_DIR%\skills\jj\SKILL.md" exit /b 1
+          powershell.exe -NoProfile -Command "if ((Get-Item -LiteralPath (Join-Path $env:CLAUDE_CONFIG_DIR 'skills\jj')).LinkType -ne 'Junction') { throw 'Expected a Windows junction for jj' }" || exit /b 1
           call install.bat claude || exit /b 1
           set "CLAUDE_CONFIG_DIR=%RUNNER_TEMP%\conflict profile"
           mkdir "%CLAUDE_CONFIG_DIR%\skills\jj"
