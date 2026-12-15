@@ -25,3 +25,9 @@
 [submodule "upstream/ayghri-i-have-adhd"]
 	path = upstream/ayghri-i-have-adhd
 	url = https://github.com/ayghri/i-have-adhd.git
+[submodule "upstream/xikhar-papercraft"]
+	path = upstream/xikhar-papercraft
+	url = https://github.com/xikhar/papercraft.git
+[submodule "upstream/xikhar-pixelcore"]
+	path = upstream/xikhar-pixelcore
+	url = https://github.com/xikhar/pixelcore.git

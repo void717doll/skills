@@ -36,6 +36,8 @@ jj uses `.githooks/pre-commit` to manage project versions. New projects without 
 - **aislop** checks staged code before commits. jj uses whichever agent you’re working in, Claude Code or Codex, to fix issues and rescan. Install with `npm install -g aislop`. [aislop](https://github.com/scanaislop/aislop)
 - **Cloudflare Security Audit** guides a read-only review of each website, web app, API, or deployment change before commit. jj fixes security regressions it introduces and reviews the revised diff. [Cloudflare Security Audit](https://github.com/cloudflare/security-audit-skill)
 - **Unslop** polishes websites and keeps READMEs, docs, and UI copy specific to the project. [Unslop](https://github.com/heydamir/unslop)
+- **Papercraft** builds layered game scenes and pop-up animations. For UI, jj pairs its depth and tactile feedback with Unslop’s layout and copy guidance. [Papercraft](https://github.com/xikhar/papercraft)
+- **Pixelcore** guides pixel art, 2D lighting, parallax, and character animation in games. [Pixelcore](https://github.com/xikhar/pixelcore)
 - **i-have-adhd** puts the answer first and any instructions or next steps at the bottom. [i-have-adhd](https://github.com/ayghri/i-have-adhd)
 - **Art direction** finds sounds, music, artwork, and Blender assets that fit the project. It also analyzes references and guides ImageGen. [Art direction](skills/art-direction/SKILL.md)
 - **Taste** guides website layout, typography, and visual design. [Taste](https://github.com/Leonxlnx/taste-skill)
@@ -55,3 +57,5 @@ For Graphify, run `uv tool install graphifyy`. To connect REA’s analysis tools
 | [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) | `upstream/JuliusBrussee-caveman` |
 | [Graphify-Labs/graphify](https://github.com/Graphify-Labs/graphify) | `upstream/Graphify-Labs-graphify` |
 | [ayghri/i-have-adhd](https://github.com/ayghri/i-have-adhd) | `upstream/ayghri-i-have-adhd` |
+| [xikhar/papercraft](https://github.com/xikhar/papercraft) | `upstream/xikhar-papercraft` |
+| [xikhar/pixelcore](https://github.com/xikhar/pixelcore) | `upstream/xikhar-pixelcore` |
