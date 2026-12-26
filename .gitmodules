@@ -31,3 +31,6 @@
 [submodule "upstream/xikhar-pixelcore"]
 	path = upstream/xikhar-pixelcore
 	url = https://github.com/xikhar/pixelcore.git
+[submodule "upstream/alexgaoth-awesome-reverse-engineered"]
+	path = upstream/alexgaoth-awesome-reverse-engineered
+	url = https://github.com/alexgaoth/awesome-reverse-engineered.git

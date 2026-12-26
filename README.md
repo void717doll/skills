@@ -31,6 +31,7 @@ jj uses `.githooks/pre-commit` to manage project versions. New projects without 
 - **Matt Pocock’s skills** guide new projects and work with unfamiliar tools. jj picks the skill that fits, such as module design, prototyping, or API research. [mattpocock/skills](https://github.com/mattpocock/skills)
 - **Graphify** maps existing projects before edits and new projects once the first version works. [Graphify](https://github.com/Graphify-Labs/graphify)
 - **Caveman** keeps updates, explanations, and final replies brief. [Caveman](https://github.com/JuliusBrussee/caveman)
+- `find-reverse-engineered` searches for open-source tools when official interfaces or documentation are limited.
 - **REA** inspects websites, executables, and shipped apps. Graphify maps relationships in the evidence REA collects. [REA](https://github.com/morluto/rea)
 - **Ponytail** keeps code changes small. On new projects, it also cleans up unused starter code, dependencies, and abstractions before the final checks. [Ponytail](https://github.com/DietrichGebert/ponytail)
 - **aislop** checks staged code before commits. jj uses whichever agent you’re working in, Claude Code or Codex, to fix issues and rescan. Install with `npm install -g aislop`. [aislop](https://github.com/scanaislop/aislop)
@@ -53,6 +54,7 @@ For Graphify, run `uv tool install graphifyy`. To connect REA’s analysis tools
 | [heydamir/unslop](https://github.com/heydamir/unslop) | `upstream/heydamir-unslop` |
 | [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill) | `upstream/cloudflare-security-audit-skill` |
 | [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) | `upstream/DietrichGebert-ponytail` |
+| [alexgaoth/awesome-reverse-engineered](https://github.com/alexgaoth/awesome-reverse-engineered) | `upstream/alexgaoth-awesome-reverse-engineered` |
 | [morluto/rea](https://github.com/morluto/rea) | `upstream/morluto-rea` |
 | [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) | `upstream/JuliusBrussee-caveman` |
 | [Graphify-Labs/graphify](https://github.com/Graphify-Labs/graphify) | `upstream/Graphify-Labs-graphify` |

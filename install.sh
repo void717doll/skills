@@ -30,11 +30,12 @@ for source in \
   "$upstream/ayghri-i-have-adhd/skills/i-have-adhd/SKILL.md" \
   "$upstream/xikhar-papercraft/skills/papercraft/SKILL.md" \
   "$upstream/xikhar-pixelcore/skills/pixelcore/SKILL.md" \
+  "$upstream/alexgaoth-awesome-reverse-engineered/plugin/skills/find-reverse-engineered/SKILL.md" \
   "$upstream/morluto-rea/.agents/skills/reverse-engineer-anything/SKILL.md"; do
   skills+=("${source%/SKILL.md}")
 done
 
-for source in mattpocock-skills Leonxlnx-taste-skill heydamir-unslop DietrichGebert-ponytail JuliusBrussee-caveman Graphify-Labs-graphify ayghri-i-have-adhd xikhar-papercraft xikhar-pixelcore morluto-rea; do
+for source in mattpocock-skills Leonxlnx-taste-skill heydamir-unslop DietrichGebert-ponytail JuliusBrussee-caveman Graphify-Labs-graphify ayghri-i-have-adhd xikhar-papercraft xikhar-pixelcore morluto-rea alexgaoth-awesome-reverse-engineered; do
   found=false
   for skill in "${skills[@]}"; do
     if [[ "$skill" == "$upstream/$source/"* && -f "$skill/SKILL.md" ]]; then
