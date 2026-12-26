@@ -31,7 +31,7 @@ jj uses `.githooks/pre-commit` to manage project versions. New projects without 
 - **Matt Pocock’s skills** guide new projects and work with unfamiliar tools. jj picks the skill that fits, such as module design, prototyping, or API research. [mattpocock/skills](https://github.com/mattpocock/skills)
 - **Graphify** maps existing projects before edits and new projects once the first version works. [Graphify](https://github.com/Graphify-Labs/graphify)
 - **Caveman** keeps updates, explanations, and final replies brief. [Caveman](https://github.com/JuliusBrussee/caveman)
-- `find-reverse-engineered` searches for open-source tools when official interfaces or documentation are limited.
+- `find-reverse-engineered` finds open-source references for requests like “make a game like Minecraft” and tools for products with limited official interfaces.
 - **REA** inspects websites, executables, and shipped apps. Graphify maps relationships in the evidence REA collects. [REA](https://github.com/morluto/rea)
 - **Ponytail** keeps code changes small. On new projects, it also cleans up unused starter code, dependencies, and abstractions before the final checks. [Ponytail](https://github.com/DietrichGebert/ponytail)
 - **Cloudflare Security Audit** guides a read-only review of each website, web app, API, or deployment change before commit. jj fixes security regressions it introduces and reviews the revised diff. [Cloudflare Security Audit](https://github.com/cloudflare/security-audit-skill)
