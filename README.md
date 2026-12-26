@@ -34,7 +34,6 @@ jj uses `.githooks/pre-commit` to manage project versions. New projects without 
 - `find-reverse-engineered` searches for open-source tools when official interfaces or documentation are limited.
 - **REA** inspects websites, executables, and shipped apps. Graphify maps relationships in the evidence REA collects. [REA](https://github.com/morluto/rea)
 - **Ponytail** keeps code changes small. On new projects, it also cleans up unused starter code, dependencies, and abstractions before the final checks. [Ponytail](https://github.com/DietrichGebert/ponytail)
-- **aislop** checks staged code before commits. jj uses whichever agent you’re working in, Claude Code or Codex, to fix issues and rescan. Install with `npm install -g aislop`. [aislop](https://github.com/scanaislop/aislop)
 - **Cloudflare Security Audit** guides a read-only review of each website, web app, API, or deployment change before commit. jj fixes security regressions it introduces and reviews the revised diff. [Cloudflare Security Audit](https://github.com/cloudflare/security-audit-skill)
 - **Unslop** polishes websites and keeps READMEs, docs, and UI copy specific to the project. [Unslop](https://github.com/heydamir/unslop)
 - **Papercraft** builds layered game scenes and pop-up animations. For UI, jj pairs its depth and tactile feedback with Unslop’s layout and copy guidance. [Papercraft](https://github.com/xikhar/papercraft)
